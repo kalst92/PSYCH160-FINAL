@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Psych 160 · Final Exam Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Dark theme (default) */
+    --bg: #0e0f13;
+    --bg-elev: #16181f;
+    --bg-elev-2: #1d2029;
+    --ink: #f5f3ee;
+    --ink-dim: #a8a59e;
+    --ink-faint: #6b6862;
+    --accent: #ff5a3c;        /* persimmon */
+    --accent-2: #f5c542;      /* mustard */
+    --accent-3: #5dd3a8;      /* mint */
+    --accent-4: #7aa7ff;      /* periwinkle */
+    --border: #2a2d37;
+    --border-strong: #3a3e4a;
+    --correct: #5dd3a8;
+    --incorrect: #ff5a3c;
+    --card-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f7f4ec;
+    --bg-elev: #ffffff;
+    --bg-elev-2: #efeadf;
+    --ink: #1a1a1f;
+    --ink-dim: #5a574f;
+    --ink-faint: #8a8780;
+    --accent: #d63818;
+    --accent-2: #c89a14;
+    --accent-3: #2f9670;
+    --accent-4: #3a6dd1;
+    --border: #d8d2c5;
+    --border-strong: #b8b0a0;
+    --correct: #2f9670;
+    --incorrect: #d63818;
+    --card-shadow: 0 8px 28px rgba(40,30,20,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 800px 400px at 80% -200px, rgba(255,90,60,0.08), transparent),
+      radial-gradient(ellipse 600px 300px at 10% 100%, rgba(93,211,168,0.05), transparent);
+    background-attachment: fixed;
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 800px 400px at 80% -200px, rgba(214,56,24,0.06), transparent),
+      radial-gradient(ellipse 600px 300px at 10% 100%, rgba(47,150,112,0.04), transparent);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 28px 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5.5vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  h1 .ital { font-style: italic; font-weight: 500; color: var(--accent); }
+  .sub {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-top: 6px;
+    max-width: 540px;
+  }
+  .meta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .theme-toggle {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
+  .exam-badge {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-2);
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.05em;
+  }
+  .exam-badge b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Tabs ---------- */
+  .tabs-wrap {
+    max-width: 1180px;
+    margin: 30px auto 0;
+    padding: 0 28px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    background: transparent;
+    border: none;
+    color: var(--ink-dim);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 20px;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); }
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 12px; right: 12px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .tab-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Main ---------- */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(8px);} to {opacity:1;transform:none;} }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .panel-intro {
+    color: var(--ink-dim);
+    font-size: 14px;
+    margin-bottom: 28px;
+    max-width: 640px;
+  }
+
+  /* ---------- Flashcards ---------- */
+  .fc-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    align-items: center;
+  }
+  .chip {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--ink-dim);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--border-strong); }
+  .chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .fc-progress {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  .flashcard-stage {
+    perspective: 1400px;
+    margin: 0 auto;
+    max-width: 720px;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: var(--bg-elev-2);
+    border-left: 4px solid var(--accent);
+  }
+  .fc-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .fc-q {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+    color: var(--ink);
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .fc-a {
+    font-size: 16px;
+    color: var(--ink);
+    flex: 1;
+    overflow-y: auto;
+    line-height: 1.6;
+  }
+  .fc-a strong { color: var(--accent-2); font-weight: 600; }
+  .fc-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: right;
+    margin-top: 12px;
+  }
+  .fc-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .nav-btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 22px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--accent); color: white; border-color: var(--accent); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .fc-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .score-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+  .score-display b { color: var(--accent-2); font-weight: 600; }
+  .quiz-q {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+  .qtext {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .qopts { display: flex; flex-direction: column; gap: 8px; }
+  .qopt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .qopt:hover:not(.disabled) { border-color: var(--accent-4); background: var(--bg-elev-2); }
+  .qopt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    min-width: 16px;
+  }
+  .qopt.correct { background: rgba(93,211,168,0.12); border-color: var(--correct); }
+  .qopt.correct .qopt-letter { color: var(--correct); }
+  .qopt.incorrect { background: rgba(255,90,60,0.12); border-color: var(--incorrect); }
+  .qopt.incorrect .qopt-letter { color: var(--incorrect); }
+  .qopt.disabled { cursor: default; }
+  .q-explanation {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--bg-elev-2);
+    border-left: 3px solid var(--accent-3);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.55;
+    display: none;
+  }
+  .q-explanation.show { display: block; }
+  .q-explanation b { color: var(--ink); font-weight: 600; }
+  .quiz-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .primary-btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,90,60,0.35); }
+  .final-score {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent-2);
+    padding: 24px;
+    border-radius: 12px;
+    margin-top: 16px;
+    display: none;
+  }
+  .final-score.show { display: block; }
+  .final-score h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .big-num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  /* ---------- Experiments ---------- */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .exp-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .exp-card[data-color="2"]::before { background: var(--accent-2); }
+  .exp-card[data-color="3"]::before { background: var(--accent-3); }
+  .exp-card[data-color="4"]::before { background: var(--accent-4); }
+  .exp-name {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .exp-cite {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+  }
+  .exp-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .exp-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .exp-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+  .exp-body b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Concepts ---------- */
+  .concept-search {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  .concept-search:focus { outline: none; border-color: var(--accent); }
+
+  .concept-section {
+    margin-bottom: 32px;
+  }
+  .concept-section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .concept-section-title .ch {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+  .concept-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .concept-item {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: all 0.2s;
+  }
+  .concept-item:hover { border-color: var(--border-strong); }
+  .concept-term {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .concept-term .italic { font-style: italic; color: var(--accent-2); font-weight: 500; }
+  .concept-def {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+  .concept-def b { color: var(--ink); font-weight: 600; }
+  .no-results {
+    color: var(--ink-faint);
+    text-align: center;
+    padding: 40px;
+    font-style: italic;
+  }
+
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 28px 40px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header { padding: 24px 18px 12px; }
+    .tabs-wrap { padding: 0 18px; }
+    main { padding: 24px 18px 60px; }
+    .fc-face { padding: 24px; }
+    .tab { padding: 12px 14px; font-size: 13px; }
+    .tab-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="eyebrow">PSYCH 160 · SOCIAL PSYCHOLOGY · SPRING 2026</span>
+    <h1>Final Exam <span class="ital">Study Guide</span></h1>
+    <p class="sub">Interactive review for Chapters 10–14 plus Application Modules. Flip cards, quiz yourself, drill experiments, and look up key terms.</p>
+  </div>
+  <div class="meta-row">
+    <div class="exam-badge">
+      <b>EXAM:</b> May 12 · 3:00–4:15 PM<br>
+      30 MC · 2/3 Short Answer
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="flashcards"><span class="tab-num">01</span>Flash Cards</button>
+    <button class="tab" data-tab="quiz"><span class="tab-num">02</span>Practice Quiz</button>
+    <button class="tab" data-tab="experiments"><span class="tab-num">03</span>Key Experiments</button>
+    <button class="tab" data-tab="concepts"><span class="tab-num">04</span>Concepts &amp; Definitions</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============= FLASHCARDS ============= -->
+  <section class="panel active" id="flashcards">
+    <h2>Flash Cards</h2>
+    <p class="panel-intro">Click the card to flip. Use arrow keys or the buttons to navigate. Filter by topic below.</p>
+
+    <div class="fc-controls" id="fcFilters">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="themes">5 Themes</button>
+      <button class="chip" data-cat="ch10">Ch 10 · Bias</button>
+      <button class="chip" data-cat="ch11">Ch 11 · Prejudiced World</button>
+      <button class="chip" data-cat="ch12">Ch 12 · Groups</button>
+      <button class="chip" data-cat="ch13">Ch 13 · Aggression</button>
+      <button class="chip" data-cat="ch14">Ch 14 · Altruism</button>
+      <button class="chip" data-cat="app">Application</button>
+      <span class="fc-progress" id="fcProgress"></span>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-face">
+          <div class="fc-tag" id="fcTag">CATEGORY</div>
+          <div class="fc-q" id="fcQ">Question</div>
+          <div class="fc-hint">click to flip ↻</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag">ANSWER</div>
+          <div class="fc-a" id="fcA">Answer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-nav">
+      <button class="nav-btn" id="prevCard">← Previous</button>
+      <span class="fc-counter" id="fcCounter">1 / 1</span>
+      <button class="nav-btn" id="nextCard">Next →</button>
+    </div>
+  </section>
+
+  <!-- ============= QUIZ ============= -->
+  <section class="panel" id="quiz">
+    <h2>Practice Quiz</h2>
+    <p class="panel-intro">30 multiple-choice questions modeled on the exam format. Pick an answer to see the explanation.</p>
+
+    <div class="quiz-header">
+      <div class="score-display">Score: <b id="scoreNow">0</b> / <span id="scoreTotal">0</span> answered (<span id="scoreMax">30</span> total)</div>
+      <button class="primary-btn" id="resetQuiz">Reset Quiz</button>
+    </div>
+
+    <div id="quizList"></div>
+
+    <div class="final-score" id="finalScore">
+      <h3>Quiz Complete</h3>
+      <div class="big-num" id="finalNum">0%</div>
+      <p style="color:var(--ink-dim); margin-top:6px;" id="finalMsg"></p>
+    </div>
+  </section>
+
+  <!-- ============= EXPERIMENTS ============= -->
+  <section class="panel" id="experiments">
+    <h2>Key Experiments</h2>
+    <p class="panel-intro">The empirical studies most likely to appear on the exam, with IV, DV, method, and main findings.</p>
+    <div class="exp-grid" id="expGrid"></div>
+  </section>
+
+  <!-- ============= CONCEPTS ============= -->
+  <section class="panel" id="concepts">
+    <h2>Key Concepts &amp; Definitions</h2>
+    <p class="panel-intro">Searchable glossary covering all study-guide terms across Ch 10–14 and Application Modules.</p>
+    <input type="text" class="concept-search" id="conceptSearch" placeholder="Search a term, e.g. 'groupthink', 'IAT', 'stereotype threat'…">
+    <div id="conceptOutput"></div>
+  </section>
+
+</main>
+
+<footer>
+  Built for Psych 160 · Social Psychology · UC Berkeley · Spring 2026 · Good luck on the final ✦
+</footer>
+
+<script>
+/* =================================================
+   DATA
+================================================= */
+
+const flashcards = [
+  // ---------- 5 BIG THEMES ----------
+  { cat:"themes", q:"What is the first 'Big Theme' in social psychology?",
+    a:"<strong>Humans are social animals / Others matter.</strong> Humans are inherently social and shaped by the actual, imagined, or implied presence of others. Example: research on social support showing it predicts longevity and better health outcomes." },
+  { cat:"themes", q:"What is the 'Power of the Situation' theme?",
+    a:"<strong>Situationism vs. dispositionism.</strong> Situational factors are often stronger than dispositional ones in shaping behavior. Example: Milgram's obedience studies show ordinary people will deliver dangerous shocks under situational pressure from an authority." },
+  { cat:"themes", q:"What is the 'Construal and Schemas' theme?",
+    a:"<strong>Our subjective interpretation of situations matters more than the objective situation.</strong> Example: Hastorf & Cantril (1954) – Princeton and Dartmouth students watching the same football game 'saw' completely different games depending on which team they rooted for." },
+  { cat:"themes", q:"What is the 'Automatic vs. Controlled Processes' theme?",
+    a:"<strong>The mind operates on two systems: fast, intuitive, unconscious AND slow, analytical, deliberate.</strong> First 'gut' responses can differ dramatically from later, considered responses. Example: IAT shows automatic associations that diverge from people's explicit egalitarian beliefs." },
+  { cat:"themes", q:"What is the 'Universals vs. Cultural Variation' theme?",
+    a:"<strong>Some psychological processes are universal; others vary by culture.</strong> Tied to evolutionary and cultural psychology. Example: Culture of Honor research – Nisbett & Cohen showed Southern U.S. men respond more aggressively to insults than Northern men, a cultural pattern with historical roots." },
+
+  // ---------- CH 10: BIAS ----------
+  { cat:"ch10", q:"Distinguish stereotypes, prejudice, and discrimination.",
+    a:"<strong>Stereotypes</strong> = cognitive beliefs/generalizations about a group. <strong>Prejudice</strong> = affective/emotional positive or negative attitude toward group members. <strong>Discrimination</strong> = behavioral favorable or unfavorable treatment of someone based on group membership. Think: thought / feeling / action." },
+  { cat:"ch10", q:"What are the three major theories explaining social bias?",
+    a:"<strong>(1) Cognitive theories:</strong> bias arises from normal categorization, schemas, illusory correlations. <strong>(2) Economic theories</strong> (e.g., realistic group conflict): bias arises from competition over scarce resources. <strong>(3) Motivational theories</strong> (e.g., social identity theory): bias arises from desire to feel good about one's ingroup." },
+  { cat:"ch10", q:"What is the IAT and what does it measure?",
+    a:"<strong>Implicit Association Test.</strong> Measures the strength of automatic associations between concepts (e.g., Black/White faces) and evaluations (good/bad). Procedure: speed of categorization on compatible vs. incompatible pairings. <strong>Critique:</strong> low test-retest reliability; weak predictor of individual behavior; difference scores may reflect cultural knowledge rather than personal prejudice." },
+  { cat:"ch10", q:"Describe the Robbers Cave study. Which theory does it support?",
+    a:"Sherif put 22 average 5th-grade boys into two groups (Eagles, Rattlers) at summer camp. Competition over scarce resources (a pocket knife prize) → intense hostility, flag burning, insults. <strong>Mere contact didn't reduce bias.</strong> Only <b>superordinate goals</b> (e.g., repairing the water supply together) reduced hostility. Supports <strong>economic / realistic group conflict theory</strong>." },
+  { cat:"ch10", q:"What is the minimal group paradigm?",
+    a:"Tajfel's paradigm: people are assigned to groups on <strong>arbitrary, meaningless criteria</strong> (e.g., dot-estimation, coin flip). Even with no contact, history, or competition, people show <strong>ingroup favoritism</strong> when allocating points. Shows that the mere categorization of 'us vs. them' is enough to produce bias. Supports the <strong>motivational</strong> perspective." },
+  { cat:"ch10", q:"What is Social Identity Theory?",
+    a:"Tajfel & Turner: people derive a <strong>sense of who they are and their self-esteem from group memberships.</strong> Because we want positive self-esteem, we are motivated to evaluate our ingroups positively and outgroups less positively, leading to ingroup favoritism and outgroup derogation." },
+  { cat:"ch10", q:"What are the four reasons intergroup bias persists?",
+    a:"<strong>(1) Immunity to disconfirmation</strong> – contradictory evidence dismissed as 'exception that proves the rule'. <strong>(2) Modern racism/sexism</strong> – overt bias replaced by subtle, deniable forms. <strong>(3) Automaticity</strong> – stereotypes activated unconsciously, fast, without intent. <strong>(4) Self-fulfilling prophecies</strong> – including stereotype threat; expectations elicit confirming behavior." },
+  { cat:"ch10", q:"Why might positive stereotypes still be harmful?",
+    a:"<strong>(1) They constrain individuals</strong> – e.g., 'Asians are good at math' pressures Asian students and erases individual variation. <strong>(2) They imply complementary negative stereotypes</strong> – 'good at math' implies 'bad at communication'; positive stereotypes still reduce people to group-based categories rather than treating them as individuals." },
+
+  // ---------- CH 11: PREJUDICED WORLD ----------
+  { cat:"ch11", q:"What is stereotype threat?",
+    a:"<strong>Fear of confirming a negative stereotype about one's group.</strong> Producing anxiety that impairs performance on the relevant task. Steele & Aronson (1995): Black students performed worse on a GRE-style test when told it was 'diagnostic of ability' vs. nondiagnostic. Remedies: reframe task as non-diagnostic; affirm self/values; provide role models from one's group." },
+  { cat:"ch11", q:"Describe the Eberhardt et al. (2006) 'Looking Deathworthy' study.",
+    a:"Examined Philadelphia capital cases. Raters scored Black defendants on perceived <strong>stereotypicality</strong> of facial features (broad nose, thick lips, dark skin). <strong>Finding:</strong> in cases with <b>White victims</b>, more stereotypically-Black defendants were over <strong>twice as likely to receive the death penalty</strong> (57.5% vs. 24.4%). No effect when victims were Black. Shows bias operates intragroup, not just intergroup." },
+  { cat:"ch11", q:"Critique the Eberhardt et al. (2006) study.",
+    a:"<strong>Strengths:</strong> real-world archival data, large sample, controlled for many covariates (criminal history, severity, attractiveness). <strong>Limitations:</strong> correlational, can't fully rule out confounds (e.g., SES of defendants); only Philadelphia; relied on raters' perceptions of photos; doesn't reveal mechanism (whether jurors, judges, or prosecutors drive the effect)." },
+  { cat:"ch11", q:"Describe Correll et al. (2002) 'don't-shoot' study.",
+    a:"Participants played a video game deciding whether to <strong>shoot or not shoot</strong> targets holding either a gun or a harmless object (phone, wallet). <strong>Finding:</strong> people were faster and more likely to <b>shoot armed Black targets</b> and to <b>mistakenly shoot unarmed Black targets</b> compared to White targets. Demonstrates automatic racial bias has life-or-death consequences." },
+  { cat:"ch11", q:"Color-blind vs. multicultural approach – key difference?",
+    a:"<strong>Color-blind:</strong> downplay/ignore racial-ethnic differences; treat everyone as a unique individual. Sounds egalitarian but can <b>increase</b> bias – makes it harder to detect discrimination, can feel exclusionary to minorities. <strong>Multicultural:</strong> acknowledge and appreciate cultural differences. Generally more effective at reducing bias but can make some majority-group members feel excluded or essentialize race." },
+
+  // ---------- CH 12: GROUPS ----------
+  { cat:"ch12", q:"Define 'group' in social psychology.",
+    a:"A collection of <strong>two or more people</strong> who <b>interact</b>, are <b>interdependent</b>, and share a sense of <b>common identity</b>. Mere collections of strangers in an elevator are not really a group; teammates, families, work units are." },
+  { cat:"ch12", q:"What is social facilitation?",
+    a:"Zajonc's theory: <strong>the mere presence of others increases arousal</strong>, which strengthens dominant responses. <strong>Easy/well-learned tasks → presence improves performance</strong> (dominant response is correct). <strong>Difficult/novel tasks → presence hurts performance</strong> (dominant response is wrong). Evaluation apprehension intensifies the effect." },
+  { cat:"ch12", q:"What is social loafing? How is it prevented?",
+    a:"The tendency to <strong>exert less effort on a group task when individual contributions cannot be monitored</strong> (Ringelmann rope-pull, Latané shouting study). <strong>Prevention:</strong> make individual contributions identifiable; emphasize task importance; keep groups small; build cohesion; ensure work is meaningful." },
+  { cat:"ch12", q:"What is groupthink? What causes it and how is it prevented?",
+    a:"<strong>Faulty decision-making in cohesive groups where pressure to reach consensus overrides critical scrutiny.</strong> Janis – Bay of Pigs, Challenger. <strong>Causes:</strong> high cohesion, directive leader, isolation, stress, lack of procedures. <strong>Prevention:</strong> assign a devil's advocate, leader withholds opinion, invite outside experts, anonymous voting, hold 'second-chance' meetings." },
+  { cat:"ch12", q:"What is group polarization? What two accounts explain it?",
+    a:"<strong>Group discussion makes members' initial leanings more extreme</strong> (risky shift / cautious shift). <strong>(1) Persuasive arguments:</strong> group discussion exposes members to new arguments favoring the leaning view. <strong>(2) Social comparison:</strong> members shift to align with – or one-up – the group's perceived average position." },
+  { cat:"ch12", q:"What is Zimbardo's model of deindividuation?",
+    a:"In large groups, <strong>anonymity + diffusion of responsibility + arousal → reduced self-awareness and reduced concern with normative constraints</strong> → impulsive, antinormative behavior. Supporting evidence: Stanford Prison Experiment; KKK costume study; Diener's Halloween study; war atrocities by uniformed/painted soldiers." },
+  { cat:"ch12", q:"Describe Diener et al.'s (1976) Halloween study.",
+    a:"Researchers observed 763 trick-or-treaters. Houses had bowls of candy and coins with the instruction 'take only one piece.' Children were either alone or in groups, and either <b>individuated</b> (asked their name and address, which was announced) or <b>anonymous</b>. <strong>Finding:</strong> children stole the most when they were <b>both in a group AND anonymous</b> – the deindividuation condition." },
+
+  // ---------- CH 13: AGGRESSION ----------
+  { cat:"ch13", q:"Distinguish instrumental and hostile/emotional aggression.",
+    a:"<strong>Instrumental aggression:</strong> aggression as a <b>means to an end</b> (robbery for money, hit-man for hire) – cold, planned, goal-directed. <strong>Hostile/emotional aggression:</strong> aggression in response to <b>anger or provocation</b>, with the goal being harm itself – hot, impulsive." },
+  { cat:"ch13", q:"What is a microaggression? Name the three subtypes.",
+    a:"Subtle, often unintentional, daily verbal/behavioral indignities communicating hostility toward marginalized groups (Sue, 2007). <strong>(1) Microassaults:</strong> explicit derogations, often conscious (slurs). <strong>(2) Microinsults:</strong> rude/insensitive remarks that demean (e.g., 'you're so articulate'). <strong>(3) Microinvalidations:</strong> communications that negate the lived experiences of marginalized people ('I don't see race')." },
+  { cat:"ch13", q:"What is the frustration-aggression hypothesis?",
+    a:"Dollard et al. (1939): <strong>Frustration (blocked goal pursuit) always produces aggression, and aggression is always preceded by frustration.</strong> Revised by Berkowitz (1989) to: frustration produces <b>negative affect</b>, which can produce aggression, especially in the presence of aggression cues (e.g., a weapon). Pure version too strong – frustration doesn't always lead to aggression." },
+  { cat:"ch13", q:"What is a 'Culture of Honor'?",
+    a:"A culture in which members hold <strong>strong concerns about their own and others' reputations</strong>, leading to <b>sensitivity to insults</b> and willingness to use violence to defend honor. The U.S. South – tied historically to herding economies where reputation deterred theft – shows higher rates of honor-related (insult-driven) homicide than the North." },
+  { cat:"ch13", q:"Describe the Cohen et al. (1996) insult sensitivity study.",
+    a:"Northern and Southern White male undergraduates were bumped in a narrow hallway by a confederate who called them an <i>'asshole.'</i> <strong>Findings:</strong> insulted Southerners showed more facial anger, higher <b>cortisol and testosterone</b>, gripped subsequent handshakes more firmly, and refused to yield to an oncoming confederate. Northerners shrugged it off. Supports Culture of Honor theory." },
+  { cat:"ch13", q:"Describe Brescoll & Uhlmann (2008): 'Can an angry woman get ahead?'",
+    a:"Three studies: participants evaluated male/female professionals expressing anger or sadness. <strong>Findings:</strong> Angry men gained status/salary; <b>angry women lost status and were paid less</b>, even if they were a CEO. Women's anger was attributed to internal disposition ('she's an angry person'); men's anger to external situation. <strong>Study 3:</strong> when women provided an <b>external attribution</b> for their anger, the backlash disappeared." },
+  { cat:"ch13", q:"Critique Brescoll & Uhlmann (2008).",
+    a:"<strong>Strengths:</strong> experimental design with random assignment, replicated across 3 studies, identifies a mechanism (attribution) and an intervention (external attribution). <strong>Limitations:</strong> hypothetical scenarios rather than real workplace behavior; participants from a single park in Connecticut; doesn't test whether external attributions work long-term; doesn't address intersectional effects (race × gender)." },
+
+  // ---------- CH 14: ALTRUISM ----------
+  { cat:"ch14", q:"Define altruism. Distinguish empathic concern from empathic distress.",
+    a:"<strong>Altruism:</strong> prosocial behavior that benefits another at some cost to oneself, motivated by concern for the other rather than self-benefit. <strong>Empathic concern:</strong> other-oriented feelings of sympathy/compassion for someone in need. <strong>Empathic distress:</strong> self-oriented aversive feelings (anxiety, discomfort) when seeing someone suffer – motivates helping to reduce one's own bad feelings." },
+  { cat:"ch14", q:"Describe the 'Jerusalem-to-Jericho' study.",
+    a:"Darley & Batson (1973): Princeton seminary students walked across campus to give a talk – half on the Good Samaritan parable, half on jobs. Manipulated <b>time pressure</b>: 'you're late,' 'on time,' or 'early.' On the way they passed a confederate slumped and groaning. <strong>Finding:</strong> only <b>10% of those in a hurry</b> helped vs. 63% of those with time. The topic of their talk didn't matter. <strong>Situation &gt; disposition.</strong>" },
+  { cat:"ch14", q:"Define the bystander effect, diffusion of responsibility, and pluralistic ignorance.",
+    a:"<strong>Bystander effect:</strong> the more bystanders present, the <b>less likely</b> any individual is to help. <strong>Diffusion of responsibility:</strong> with others present, each person feels less personally responsible for acting. <strong>Pluralistic ignorance:</strong> people look to others for cues, see others not reacting, conclude there's no emergency – when in fact <b>everyone</b> is doing the same." },
+  { cat:"ch14", q:"Name two strategies to minimize the bystander effect.",
+    a:"<strong>(1) Single people out.</strong> If you need help, address one specific person ('You in the red jacket – call 911'). Eliminates diffusion of responsibility. <strong>(2) Educate people about the bystander effect itself</strong> – studies show that simply knowing about it increases the chance someone will help when in a crowd." },
+  { cat:"ch14", q:"What are the two evolutionary mechanisms for altruism?",
+    a:"<strong>(1) Kin selection:</strong> we help close genetic relatives because doing so propagates shared genes (inclusive fitness). Help more for closer kin, more for younger kin, more in life-or-death situations. <strong>(2) Reciprocal altruism:</strong> we help non-kin because helpful acts tend to be reciprocated later (Trivers). Requires repeated interactions, memory, and the ability to detect cheaters. Vampire bats share blood with bats that previously shared with them." },
+  { cat:"ch14", q:"Describe the Prisoner's Dilemma. Is cooperation rational?",
+    a:"Two players independently choose to cooperate or defect. <b>Both cooperate</b> → moderate reward for both. <b>Both defect</b> → low reward for both. <b>One defects, one cooperates</b> → defector gets high reward, cooperator gets nothing. For a <b>single round</b>, defection is the 'rational' dominant strategy. But in <b>repeated</b> games, cooperation pays off – <b>tit-for-tat</b> (cooperate first, then mirror partner) is the most successful long-run strategy." },
+  { cat:"ch14", q:"Describe Batson et al.'s study of altruism (anonymous helping).",
+    a:"Participants read confessional notes from 'Janet Arnold,' a confederate. <strong>Empathy manipulated:</strong> 'be objective' (low empathy) vs. 'imagine how Janet feels' (high empathy). Then participants chose how many hours they would spend with Janet, under either <b>high social evaluation</b> (Janet & experimenter would see their response) or <b>low social evaluation</b> (anonymous). <strong>Finding:</strong> high-empathy participants helped more <b>even when fully anonymous</b> – evidence for <b>true altruism</b>, not just hidden egoism." },
+  { cat:"ch14", q:"'Hidden egoism' vs. 'true altruism' theories.",
+    a:"<strong>Hidden egoism (Cialdini):</strong> all helping is ultimately self-serving – we help to reduce our own empathic distress, feel good, gain reputation, or because the other person feels like 'us.' <strong>True altruism (Batson):</strong> empathic concern produces genuinely other-oriented motivation – we help even when no one is watching and we could easily escape the situation. Batson's anonymous-helping data supports the true-altruism view." },
+
+  // ---------- APPLICATION ----------
+  { cat:"app", q:"Describe the Cohen (1996) viral challenge study.",
+    a:"420 healthy participants were measured for <b>perceived stress and major life events</b>, then sprayed in the nose with either a cold virus or a placebo, then <b>quarantined for 7 days.</b> <strong>DV:</strong> percentage who developed clinical cold symptoms. <strong>Result:</strong> in the virus condition, <b>high-stress participants developed colds at much higher rates</b> than low-stress participants. None in the placebo condition got sick. <strong>Implication:</strong> stress suppresses immune function." },
+  { cat:"app", q:"Problem-focused vs. emotion-focused coping.",
+    a:"<strong>Problem-focused:</strong> directly trying to fix or change the stressor (make a plan, study harder, leave a bad relationship). Adaptive when the stressor is <b>controllable</b>. <strong>Emotion-focused:</strong> managing one's emotional reaction (reappraisal, seeking support, exercise). Adaptive when stressor is <b>uncontrollable</b>. <strong>Maladaptive emotion-focused coping:</strong> denial, suppression (holding stress in), rumination, substance use." },
+  { cat:"app", q:"What is social support and is it good for you?",
+    a:"<strong>Social support</strong> = perceived or actual help, comfort, or information from one's social network. <strong>Yes, generally beneficial</strong> for both mental and physical health. Evidence: Holt-Lunstad meta-analyses show effect on mortality comparable to quitting smoking; lonely/isolated people have higher rates of heart disease, depression, and earlier mortality. Both <b>perceived availability</b> and <b>received support</b> matter, though perceived may matter more." },
+  { cat:"app", q:"Two key pathways through which social class affects health.",
+    a:"<strong>(1) Material/structural pathway:</strong> higher SES → better access to healthcare, safer neighborhoods, healthier food, less occupational hazard, more time for exercise. <strong>(2) Psychosocial pathway:</strong> lower SES → more chronic stress, less perceived control, less optimism, less social support – which directly degrade immune and cardiovascular function." },
+  { cat:"app", q:"What are 'sense of control' and 'optimism', and how do they protect health?",
+    a:"<strong>Sense of control:</strong> belief that one can influence outcomes in one's life. <strong>Optimism:</strong> general expectation that good things will happen. Both are construal processes. They protect health by: <b>(a)</b> reducing stress reactivity, <b>(b)</b> promoting active coping and problem-solving, <b>(c)</b> encouraging health behaviors (exercise, doctor visits), <b>(d)</b> building stronger social networks." },
+  { cat:"app", q:"Dweck: entity vs. incremental theories of intelligence.",
+    a:"<strong>Entity theory (fixed mindset):</strong> intelligence is a stable, innate trait – you have it or you don't. After failure: feel ashamed, attribute failure to lack of ability, give up, avoid challenge. <strong>Incremental theory (growth mindset):</strong> intelligence can be developed through effort. After failure: attribute to lack of effort/strategy, work harder, seek challenges. Intervention: teaching incremental theory boosts grades, especially for minority students." },
+  { cat:"app", q:"What is procedural justice? Name 3 factors that shape it.",
+    a:"<strong>Procedural justice:</strong> the perceived <b>fairness of the process</b> used to reach an outcome – not just whether you 'won' or 'lost.' People accept unfavorable outcomes if the process felt fair. <strong>Factors:</strong> (1) <b>Voice</b> – were you heard? (2) <b>Neutrality</b> – was the decision-maker unbiased? (3) <b>Respect</b> – were you treated with dignity? (4) <b>Trustworthiness</b> – did the authority seem to care about you?" },
+  { cat:"app", q:"Just deserts vs. deterrence.",
+    a:"<strong>Just deserts (retribution):</strong> punishment should match the moral severity of the crime – an offender 'deserves' it. Focuses on past act. <strong>Deterrence:</strong> punishment should be severe enough to prevent future crimes (general deterrence) or this offender's future crimes (specific deterrence). Focuses on future utility. Most laypeople, when reasoning, rely more on <b>just deserts</b> than on deterrence calculations." },
+
+  // ---------- ADDITIONAL CH 10 ----------
+  { cat:"ch10", q:"Describe the Brown Eyes / Blue Eyes demonstration. Which theory does it support?",
+    a:"Jane Elliott's 3rd-grade classroom demonstration (1968). Children divided by eye color; one group declared 'superior,' the other 'inferior.' Within hours: 'superior' group became arrogant and discriminatory; 'inferior' group withdrew and performed worse academically. Roles reversed the next day with same results. <strong>Supports the motivational perspective (minimal-group/social-identity theory)</strong> – arbitrary group divisions are sufficient to produce bias, even without economic competition." },
+  { cat:"ch10", q:"What's the evidence that derogating outgroup members boosts self-esteem?",
+    a:"Fein & Spencer (1997): participants whose self-esteem was <b>threatened</b> (told they failed an IQ test) subsequently rated a Jewish job candidate (vs. an Italian one) more negatively, using stereotypes to disparage her. After derogating, their self-esteem was <b>restored</b>. <strong>Implication:</strong> prejudice serves a self-esteem maintenance function – consistent with social identity theory." },
+  { cat:"ch10", q:"How do construal processes and biased assessments operate from stereotypes?",
+    a:"Stereotypes shape what we attend to, encode, and remember. <strong>Biased information processing:</strong> we see stereotype-confirming behavior more readily and discount disconfirming behavior. <strong>Illusory correlations:</strong> rare behaviors by minority-group members seem distinctively memorable, creating false group-trait associations. <strong>Attribution asymmetry:</strong> stereotype-consistent behavior attributed to disposition; inconsistent behavior attributed to situation ('exception that proves the rule')." },
+  { cat:"ch10", q:"Suggest one intervention to combat intergroup bias and explain why it should work.",
+    a:"<strong>Intergroup contact (Allport's Contact Hypothesis):</strong> bringing groups together under conditions of (1) equal status, (2) common goals, (3) intergroup cooperation, and (4) authority support. <strong>Why effective:</strong> reduces anxiety, increases empathy, generates knowledge of outgroup, and humanizes individuals. Meta-analyses (Pettigrew & Tropp) confirm contact reduces prejudice across 500+ studies. Robbers Cave shows superordinate goals can replace hostility with cooperation." },
+  { cat:"ch10", q:"Attitudes or behavior – where should bias interventions focus?",
+    a:"<strong>Arguments for behavior:</strong> attitudes are hard to change directly, but changing behavior (laws, structural reform) can shift attitudes via cognitive dissonance and habituation. Civil rights legislation preceded major attitude shifts. <strong>Arguments for attitudes:</strong> behavior change without attitude change can produce backlash; durable change requires hearts and minds. <strong>Most evidence favors changing behavior/structures first</strong> – attitudes often follow." },
+
+  // ---------- ADDITIONAL CH 13 ----------
+  { cat:"ch13", q:"What factors lead to aggression? (3 situational drivers from lecture)",
+    a:"<strong>(1) Media violence:</strong> meta-analyses show exposure to violent media increases aggressive thoughts, affect, and behavior (Anderson). <strong>(2) Social rejection:</strong> ostracism (e.g., Cyberball studies) increases aggression toward both rejectors and innocent third parties. <strong>(3) Income inequality:</strong> societies with greater inequality have higher rates of violent crime, controlling for absolute poverty – status threat drives aggression." },
+  { cat:"ch13", q:"Innate / biological factors in aggression.",
+    a:"<strong>Genes:</strong> twin studies show moderate heritability of aggression. <strong>Hormones:</strong> testosterone correlates with aggression (though relationship is reciprocal – winning raises T). <strong>Neural:</strong> amygdala hyperactivity, reduced prefrontal control linked to reactive aggression. <strong>Serotonin:</strong> low serotonin associated with impulsive aggression. <strong>BUT:</strong> biology interacts with situation – heritability ≠ destiny." },
+  { cat:"ch13", q:"Instinct theory of aggression – evidence for and against.",
+    a:"<strong>Theory (Freud, Lorenz):</strong> aggression is an innate drive that builds up like hydraulic pressure and must be discharged ('catharsis'). <strong>Evidence for:</strong> cross-species continuity of aggressive displays; aggression appears in all cultures. <strong>Evidence against:</strong> catharsis hypothesis fails – venting aggression (e.g., hitting a punching bag) <b>increases</b> rather than reduces subsequent aggression. Huge cultural variation in aggression rates contradicts pure-instinct view." },
+  { cat:"ch13", q:"Evolutionary account of aggression – evidence for and against.",
+    a:"<strong>Theory:</strong> aggression evolved as adaptive for resource competition, mate competition, and status (esp. in males). <strong>Evidence for:</strong> gender differences in physical aggression are cross-cultural; young men commit most violent crime worldwide; aggression peaks during reproductive years. <strong>Evidence against:</strong> huge cultural variation; some societies are nearly aggression-free; can't explain rapid historical declines in violence (Pinker)." },
+  { cat:"ch13", q:"Social-learning account of aggression – evidence for and against.",
+    a:"<strong>Theory (Bandura):</strong> aggression is learned by observing and imitating models, reinforced when it 'works.' <strong>Evidence for:</strong> Bobo doll studies – children imitated aggressive models, more so when reinforced; correlations between violent media exposure and aggression; transmission across generations. <strong>Evidence against:</strong> aggression appears in infants before much modeling; doesn't explain spontaneous aggression in isolated children; modeling effects are modest." },
+  { cat:"ch13", q:"Are there gender differences in aggression? Why?",
+    a:"<strong>Yes:</strong> males engage in more <b>physical/direct</b> aggression worldwide (homicide, assault). Females show <b>equal or higher rates of indirect/relational</b> aggression (gossip, social exclusion, reputation damage). <strong>Why?</strong> (1) <b>Evolutionary:</b> male intrasexual competition for mates favored physical aggression. (2) <b>Hormonal:</b> testosterone differences. (3) <b>Socialization:</b> boys rewarded for physical aggression, girls punished and redirected toward relational tactics." },
+  { cat:"ch13", q:"Cultural differences in aggression (beyond Culture of Honor).",
+    a:"<strong>Huge cross-cultural variation</strong> in aggression rates. <b>Low-aggression cultures:</b> Japan, the Semai of Malaysia, some Inuit groups – emphasize harmony, shame, conflict avoidance. <b>High-aggression cultures:</b> Yanomami of the Amazon – encourage aggression in boys, raid neighboring villages. <strong>Within-nation regional differences:</strong> US South vs. North on honor violence. Cultural norms, child-rearing practices, and economic conditions all shape baseline aggression levels." },
+
+  // ---------- ADDITIONAL CH 14 ----------
+  { cat:"ch14", q:"Why do people help – and why do they not help?",
+    a:"<strong>People help when:</strong> empathy is high; the victim is similar/familiar/in-group; they feel personally responsible (alone or singled out); helping is low-cost; they're in a rural setting or smaller community; religion is salient; they have time. <strong>People DON'T help when:</strong> bystanders are present (diffusion); the situation is ambiguous (pluralistic ignorance); they're in a hurry; the cost is high; the victim seems blameworthy or dissimilar; helping would violate social norms." },
+
+  // ---------- ADDITIONAL APPLICATION ----------
+  { cat:"app", q:"Is the stress response adaptive? When does it become maladaptive?",
+    a:"<strong>Yes, evolved for short-term physical threats</strong> – fight-flight mobilizes energy, sharpens focus, prepares the body for action. <strong>Maladaptive when chronic:</strong> modern stressors (deadlines, social conflict, finances) are persistent and can't be 'fought off,' so cortisol stays elevated → immune suppression, cardiovascular damage, depression, accelerated aging. <strong>Why we still have it:</strong> evolution didn't anticipate modern chronic stressors – the system was designed for acute threats." },
+  { cat:"app", q:"What is 'entertainment education'? Give an example.",
+    a:"<strong>Embedding educational/pro-social content into entertaining media</strong> (TV dramas, telenovelas, soap operas) to shift attitudes and behavior. Works through identification with characters, emotional engagement, and modeling. <strong>Example:</strong> Mexican telenovelas promoting adult literacy led to massive increases in literacy program enrollment. Other examples: HIV prevention in African dramas; family planning messages in Indian serials." },
+  { cat:"app", q:"How are social fears and academic achievement linked?",
+    a:"Social fears like <strong>belonging uncertainty</strong> ('do people like me here?') and <strong>stereotype threat</strong> consume cognitive resources, increase anxiety, and impair performance on demanding tasks. Especially impactful for first-generation and minority students transitioning to college. <strong>Brief interventions</strong> normalizing belonging concerns (Walton & Cohen) produce long-term GPA gains – showing the link is causal, not just correlational." },
+  { cat:"app", q:"Eyewitness testimony: factors affecting accuracy.",
+    a:"<strong>Estimator variables (about the event):</strong> brief exposure, poor lighting, weapon focus (attention drawn to weapon, away from face), stress, cross-race identification (own-race bias). <strong>System variables (about procedures):</strong> biased lineup composition, leading questions, suggestive feedback ('good, you got the suspect'), confidence inflation over time. <strong>Memory is reconstructive</strong> – false memories can be implanted via misinformation (Loftus)." },
+  { cat:"app", q:"What is a false confession? Why do they happen?",
+    a:"A confession to a crime the person did <b>not</b> commit. <strong>Causes:</strong> coercive interrogation (Reid technique), long duration (sleep deprivation), implied/explicit threats and promises of leniency, presentation of false evidence (claiming witnesses or DNA exists), vulnerable populations (juveniles, low-IQ, mentally ill). <strong>Three types (Kassin):</strong> voluntary, coerced-compliant (confess to escape), coerced-internalized (come to believe they did it)." },
+  { cat:"app", q:"Define jury selection, deliberation, decision rule, and damage award.",
+    a:"<strong>Jury selection (voir dire):</strong> attorneys question potential jurors and use challenges to remove biased ones. <strong>Deliberation:</strong> jury discussion to reach a verdict – subject to groupthink, polarization, conformity. <strong>Decision rule:</strong> unanimous vs. majority verdict required – unanimous produces more thorough deliberation but more hung juries. <strong>Damage award:</strong> money awarded to plaintiff in civil cases – susceptible to anchoring on plaintiff's requested amount, narrative compelling-ness, and victim sympathy." },
+];
+
+const quizQuestions = [
+  { q:"Which of the 5 Big Themes is best illustrated by Hastorf & Cantril's (1954) finding that Princeton and Dartmouth students saw a different football game?",
+    o:["Humans are social animals","The power of the situation","Construal and schemas","Universals vs. cultural variation"],
+    correct:2,
+    exp:"Both groups watched the <b>same physical game</b> but their interpretation – their construal – differed dramatically based on which team they identified with. This is the classic illustration of construal." },
+
+  { q:"A bowling team that wins the championship feels a surge of self-esteem despite having done nothing personally. This is best explained by:",
+    o:["Realistic group conflict theory","Social identity theory","Cognitive theory of bias","Pluralistic ignorance"],
+    correct:1,
+    exp:"<b>Social identity theory</b> (Tajfel & Turner) – self-esteem comes partly from group memberships, so the group's accomplishments are felt as your own." },
+
+  { q:"In the Robbers Cave experiment, what finally reduced intergroup hostility between the Eagles and Rattlers?",
+    o:["Increased contact","A shared meal","Superordinate goals requiring cooperation","Educating the boys about their bias"],
+    correct:2,
+    exp:"<b>Superordinate goals</b> – goals that required both groups to cooperate (fixing the water supply, pulling a stuck truck). Mere contact actually <i>didn't</i> reduce hostility." },
+
+  { q:"The minimal group paradigm primarily supports which theoretical perspective on bias?",
+    o:["Cognitive theory","Economic / realistic conflict theory","Motivational theory","Behaviorist theory"],
+    correct:2,
+    exp:"Because the groups are arbitrary, with no contact, history, or resources at stake, ingroup favoritism here must come from the <b>motivation</b> for positive social identity – not competition or schema activation." },
+
+  { q:"Eberhardt et al. (2006) 'Looking Deathworthy' found that stereotypically Black-appearing defendants were more likely to receive the death penalty:",
+    o:["In all cases","Only in cases involving White victims","Only in cases involving Black victims","Only in Southern states"],
+    correct:1,
+    exp:"The effect appeared <b>only when victims were White</b> – cases in which race was most salient. With Black victims there was no stereotypicality effect." },
+
+  { q:"In Correll et al.'s (2002) 'don't-shoot' study, participants were:",
+    o:["More likely to mistakenly shoot unarmed Black targets than unarmed White targets","Equally likely to shoot Black and White targets","More likely to shoot White targets","Unable to make decisions in time"],
+    correct:0,
+    exp:"Participants were <b>faster to shoot armed Black targets</b> and made <b>more errors shooting unarmed Black targets</b> compared with White targets. Demonstrates automatic stereotype activation has lethal implications." },
+
+  { q:"Stereotype threat, as described by Steele & Aronson, is best described as:",
+    o:["Conscious worry about racism","Fear of confirming a negative group stereotype","An automatic association","Threat from outgroup members"],
+    correct:1,
+    exp:"<b>Fear of confirming negative stereotypes</b> about one's group, which produces anxiety that impairs performance on the relevant task." },
+
+  { q:"Color-blind diversity approaches have been criticized because they:",
+    o:["Are favored by most minority groups","Make discrimination harder to detect","Decrease ingroup favoritism","Always reduce prejudice"],
+    correct:1,
+    exp:"Color-blind approaches can <b>obscure ongoing discrimination</b>, leave minorities feeling unseen, and even increase ingroup favoritism. Multicultural approaches generally fare better." },
+
+  { q:"Social facilitation theory predicts that performing in front of others will:",
+    o:["Always improve performance","Always hurt performance","Improve performance on easy/well-learned tasks but hurt it on difficult/novel tasks","Have no consistent effect"],
+    correct:2,
+    exp:"Zajonc: presence of others → arousal → strengthens dominant response. On <b>easy tasks</b> the dominant response is correct (help); on <b>difficult tasks</b> it's wrong (hurt)." },
+
+  { q:"Social loafing is LEAST likely to occur when:",
+    o:["Group size is large","Individual contributions are identifiable","The task is boring","The group is anonymous"],
+    correct:1,
+    exp:"Social loafing depends on the inability to identify individual effort. <b>Making contributions identifiable</b> is the primary fix." },
+
+  { q:"Which of the following is NOT a recommended way to prevent groupthink?",
+    o:["Assigning a devil's advocate","Having the leader state their preference early","Inviting outside experts","Holding a 'second-chance' meeting"],
+    correct:1,
+    exp:"A directive leader who states their preference <b>early</b> is a major <i>cause</i> of groupthink. Leaders should withhold opinions to encourage genuine debate." },
+
+  { q:"Group polarization is best explained by:",
+    o:["Persuasive arguments and social comparison","Diffusion of responsibility","Cognitive dissonance","Frustration"],
+    correct:0,
+    exp:"Two accounts: (1) <b>persuasive arguments</b> – group discussion exposes members to new pro-leaning arguments; (2) <b>social comparison</b> – members shift to match or exceed the group norm." },
+
+  { q:"Diener et al.'s (1976) Halloween study found that children stole the most candy/coins when they were:",
+    o:["Alone and identified","In a group and identified","Alone and anonymous","In a group and anonymous"],
+    correct:3,
+    exp:"<b>Group + anonymity</b> = classic deindividuation. Either condition alone produced less stealing." },
+
+  { q:"A robber shoots a clerk to escape with money. This is most clearly:",
+    o:["Hostile aggression","Instrumental aggression","Microaggression","Frustration-aggression"],
+    correct:1,
+    exp:"<b>Instrumental aggression</b> – aggression as a means to an end (here, escape). Hostile aggression would be anger-driven, with harm itself as the goal." },
+
+  { q:"Saying 'You're so articulate!' to a Black colleague is an example of a:",
+    o:["Microassault","Microinsult","Microinvalidation","Macroaggression"],
+    correct:1,
+    exp:"<b>Microinsult</b> – often unconscious, communicates a demeaning stereotype (surprise that the person speaks well, implying low expectations for their group)." },
+
+  { q:"Berkowitz's revised frustration-aggression hypothesis claims:",
+    o:["Frustration always causes aggression","Aggression always follows frustration","Frustration produces negative affect that may trigger aggression, especially with aggression cues","Frustration causes only verbal aggression"],
+    correct:2,
+    exp:"The original 1939 version was too strong. Berkowitz revised: frustration → <b>negative affect</b> → aggression is one possible outcome, particularly when aggression cues (e.g., weapons) are present." },
+
+  { q:"In Cohen et al.'s (1996) insult sensitivity study, insulted Southerners showed:",
+    o:["No physiological differences from Northerners","Higher cortisol and testosterone than insulted Northerners","Lower cortisol than Northerners","Greater willingness to apologize"],
+    correct:1,
+    exp:"Southerners showed stronger <b>physiological stress and dominance responses</b> (cortisol, testosterone), more anger, firmer handshakes, and refused to yield in the hallway. Consistent with Culture of Honor." },
+
+  { q:"In Brescoll & Uhlmann (2008), an angry female CEO was given LOWER status than an unemotional female CEO. Why did this disappear in Study 3?",
+    o:["Participants were female","The CEO apologized","The angry woman gave an external attribution for her anger","The setting was changed"],
+    correct:2,
+    exp:"When the angry woman supplied an <b>external attribution</b> (it was the situation that caused her anger, not her personality), the backlash disappeared. Mechanism = attribution to internal disposition." },
+
+  { q:"In Darley & Batson's Jerusalem-to-Jericho study, the strongest predictor of whether seminary students helped a slumped person was:",
+    o:["Their religiosity","The topic of their upcoming talk","How much time pressure they were under","Their gender"],
+    correct:2,
+    exp:"<b>Time pressure</b>. Only ~10% of those in a hurry helped vs. ~63% with time. The 'situation' beat 'disposition' – even when the talk was on the Good Samaritan." },
+
+  { q:"The bystander effect occurs primarily because of:",
+    o:["Diffusion of responsibility and pluralistic ignorance","Innate selfishness","Lack of empathy","Cognitive dissonance"],
+    correct:0,
+    exp:"<b>Diffusion of responsibility</b> (someone else will help) plus <b>pluralistic ignorance</b> (others aren't reacting, so it must not be an emergency) drive the bystander effect." },
+
+  { q:"To get help in a crowded place, the BEST strategy according to bystander-effect research is to:",
+    o:["Yell loudly to everyone","Single out one specific person and ask them directly","Wait for someone to notice","Run away first"],
+    correct:1,
+    exp:"<b>Singling out a specific person</b> eliminates diffusion of responsibility. 'You, in the red jacket – call 911.'" },
+
+  { q:"Evolutionary altruism toward close relatives is best explained by:",
+    o:["Reciprocal altruism","Kin selection","Social exchange theory","Group selection"],
+    correct:1,
+    exp:"<b>Kin selection</b>: helping relatives propagates shared genes. Effect is stronger for closer kin and for life-or-death situations." },
+
+  { q:"In the one-shot Prisoner's Dilemma, the 'rational' (game-theoretic) choice is:",
+    o:["Cooperate","Defect","Random","Tit-for-tat"],
+    correct:1,
+    exp:"In a <b>single</b> round, defection dominates: it beats the other person whether they cooperate or defect. In repeated games, however, <b>tit-for-tat</b> outperforms and cooperation emerges." },
+
+  { q:"Batson's evidence for true altruism (vs. hidden egoism) is that high-empathy participants helped:",
+    o:["Only when watched","Even when help was completely anonymous","Only when paid","Only family members"],
+    correct:1,
+    exp:"In Batson's anonymous-helping study, high-empathy participants helped Janet even when <b>no one would ever know</b> they had done so – inconsistent with hidden-egoism accounts." },
+
+  { q:"In Cohen (1996), the viral challenge study showed that:",
+    o:["Stress had no effect on getting a cold","Higher stress predicted higher rates of clinical colds among virus-exposed participants","Placebo participants got colds at the same rate","Only physical stress affected immunity"],
+    correct:1,
+    exp:"Among those given the cold virus nasal spray, <b>high-stress participants got colds at higher rates</b>. Placebo participants didn't get sick. Causal evidence that stress impairs immune function." },
+
+  { q:"Problem-focused coping is generally MOST adaptive when:",
+    o:["The stressor is uncontrollable","The stressor is controllable","One is alone","The stressor is mild"],
+    correct:1,
+    exp:"When you can actually do something about the stressor, <b>problem-focused</b> approaches work best. For uncontrollable stressors, emotion-focused coping (e.g., reappraisal) is more adaptive." },
+
+  { q:"Holding stress in (suppression / inhibition) tends to:",
+    o:["Improve cardiovascular health","Have no effect","Increase mortality and worsen physical health","Reduce immune activation"],
+    correct:2,
+    exp:"Denollet et al. found that men with both high negative affect AND high inhibition (holding stress in) had the <b>highest mortality rates</b> 5 years after a heart attack. Suppressing emotion is maladaptive." },
+
+  { q:"A student with an entity theory of intelligence who fails an exam is most likely to:",
+    o:["Try harder next time","Believe they lack the ability and give up","Seek out a tutor","Reframe failure as growth"],
+    correct:1,
+    exp:"Entity (fixed) mindset → failure means you don't have the ability → helplessness, withdrawal. Incremental (growth) mindset students treat failure as a signal to apply more effort or different strategies." },
+
+  { q:"Procedural justice research shows that people accept unfavorable outcomes more readily when:",
+    o:["The outcome benefits their group","They had voice, were treated with respect, and the process seemed neutral","The decision was made quickly","No one explained the reasoning"],
+    correct:1,
+    exp:"Tyler's work: perceived fairness of the <b>process</b> (voice, neutrality, respect, trustworthiness) drives acceptance of outcomes even when the outcomes are unfavorable." },
+
+  { q:"Which best distinguishes just deserts from deterrence?",
+    o:["Just deserts looks backward at the offense; deterrence looks forward at preventing future crime","They are the same concept","Deterrence applies only to civil cases","Just deserts is more lenient"],
+    correct:0,
+    exp:"<b>Just deserts</b> = retribution proportional to the moral wrong of the past act. <b>Deterrence</b> = punishment calibrated to discourage future offenses. Most laypeople rely on just deserts intuitions." },
+
+  { q:"Jane Elliott's Brown Eyes / Blue Eyes classroom demonstration is best taken as evidence for:",
+    o:["Cognitive theory of bias","Realistic group conflict theory","Motivational theory (social identity)","Frustration-aggression"],
+    correct:2,
+    exp:"Arbitrary group divisions (eye color) with no resources or history at stake produced immediate ingroup superiority and outgroup discrimination – the signature of the motivational/social-identity account." },
+
+  { q:"Fein & Spencer (1997) showed that people whose self-esteem had been threatened subsequently:",
+    o:["Became more egalitarian","Derogated stereotyped outgroup members more, restoring self-esteem","Refused to evaluate others","Became more accurate"],
+    correct:1,
+    exp:"Threat → prejudice as self-esteem repair. Strong support for the motivational/social-identity function of outgroup derogation." },
+
+  { q:"Which is NOT one of the situational drivers of aggression highlighted in lecture?",
+    o:["Media violence","Social rejection","Income inequality","Bilingualism"],
+    correct:3,
+    exp:"Media violence, social rejection, and income inequality were the three lecture-emphasized situational drivers. Bilingualism has no established link to aggression." },
+
+  { q:"Bandura's Bobo doll studies primarily support which account of aggression?",
+    o:["Instinct theory","Frustration-aggression hypothesis","Social-learning theory","Evolutionary theory"],
+    correct:2,
+    exp:"Children imitated aggressive models they observed – the foundational evidence for social-learning theory. Reinforcement increased imitation further." },
+
+  { q:"Gender differences in aggression are best summarized as:",
+    o:["Men more aggressive on all measures","Women more aggressive on all measures","Men higher on physical/direct aggression; women equal or higher on indirect/relational aggression","No reliable differences exist"],
+    correct:2,
+    exp:"Cross-culturally, men commit more physical violence. Women engage in equal or more indirect aggression (gossip, social exclusion). Both biological and socialization explanations have been offered." },
+
+  { q:"The catharsis hypothesis (that 'venting' aggression reduces it) is:",
+    o:["Strongly supported by research","Largely unsupported – venting tends to INCREASE later aggression","Supported only in children","Supported only for verbal aggression"],
+    correct:1,
+    exp:"Bushman and others have shown that 'getting it out' (hitting a punching bag, etc.) actually <b>raises</b> subsequent aggression. The catharsis idea, central to Freud/Lorenz instinct theory, fails empirical tests." },
+
+  { q:"Entertainment education works primarily by:",
+    o:["Coercion","Identification with characters and modeling of new behaviors","Subliminal messaging","Punishment"],
+    correct:1,
+    exp:"Audiences identify with characters in dramas, learn vicariously, and shift attitudes and behaviors – a Bandura-style social learning mechanism applied to mass media." },
+
+  { q:"Which of the following most strongly impairs eyewitness accuracy?",
+    o:["Talking to other witnesses and receiving suggestive feedback","Identifying someone of one's own race","Good lighting","A neutral lineup composition"],
+    correct:0,
+    exp:"Post-event suggestion is among the most robust corrupters of eyewitness memory. Own-race ID is generally MORE accurate; cross-race ID is impaired." },
+
+  { q:"A vulnerable suspect under prolonged interrogation, threatened with severe charges and falsely told that DNA evidence implicates them, briefly confesses to escape the interrogation. This is best categorized as:",
+    o:["Voluntary false confession","Coerced-compliant false confession","Coerced-internalized false confession","True confession"],
+    correct:1,
+    exp:"<b>Coerced-compliant</b>: the person doesn't believe they're guilty but confesses to escape the immediate aversive situation. Internalized would mean coming to believe they did it." },
+];
+
+const experiments = [
+  { name:"Robbers Cave (Sherif et al., 1954/1961)", cite:"Realistic group conflict theory", color:1,
+    iv:"Group membership (Eagles vs. Rattlers); presence of competition; presence of superordinate goals.",
+    dv:"Intergroup hostility (insults, flag burning, fights); ingroup favoritism on ratings; willingness to cooperate.",
+    method:"22 average 5th-grade boys at a summer camp. (1) Separation phase: arbitrary groups, in-group bonding. (2) Competition phase: tournament for a prize. (3) Reduction phase: first mere contact (failed), then superordinate goals (water supply, stuck truck).",
+    findings:"Competition produced intense intergroup hostility. Mere contact didn't help. Superordinate goals requiring cooperation reduced bias. <b>Supports the economic / realistic group conflict perspective.</b>" },
+
+  { name:"Minimal Group Paradigm (Tajfel et al., 1971)", cite:"Foundation of social identity theory", color:2,
+    iv:"Arbitrary assignment to one of two 'minimal' groups (e.g., 'overestimators' vs. 'underestimators' of dots).",
+    dv:"Point allocations to ingroup vs. outgroup members.",
+    method:"Participants did a trivial estimation task, were assigned to a group, then allocated points (redeemable for money) to anonymous ingroup and outgroup members. No prior contact, no individual identification.",
+    findings:"Even with arbitrary, meaningless group categories, participants <b>favored the ingroup</b> – sometimes even sacrificing absolute payoff to maximize the gap between ingroup and outgroup. Supports the <b>motivational</b> perspective." },
+
+  { name:"Eberhardt et al. (2006) 'Looking Deathworthy'", cite:"Psychological Science", color:1,
+    iv:"Perceived stereotypicality of Black defendants' facial features (rated low vs. high).",
+    dv:"Whether defendants received the death penalty (archival data).",
+    method:"Used Philadelphia capital-case database (Baldus et al., 1998). Naive raters (blind to outcomes) rated photos of Black defendants on stereotypicality (broad nose, thick lips, dark skin). Controlled for criminal history, severity, attractiveness, SES, etc.",
+    findings:"In <b>Black-defendant/White-victim cases</b>: 57.5% of more stereotypical defendants received death vs. 24.4% of less stereotypical. <b>Black-defendant/Black-victim cases:</b> no effect. Race-of-victim makes race salient; intragroup bias operates within race." },
+
+  { name:"Correll et al. (2002) 'The Police Officer's Dilemma'", cite:"Shooter task", color:3,
+    iv:"Race of target (Black vs. White); whether target held gun vs. harmless object (phone, wallet).",
+    dv:"Speed and accuracy of 'shoot / don't shoot' decisions.",
+    method:"Video-game-style task: participants saw a series of brief target images and had to press 'shoot' or 'don't shoot' as quickly as possible. Trial counts and error rates analyzed.",
+    findings:"Participants were <b>faster to shoot armed Black</b> targets, faster to <b>not-shoot unarmed White</b> targets, and made <b>more errors mistakenly shooting unarmed Black</b> targets. Effect appeared even in Black participants – reflects cultural stereotype, not personal racism alone." },
+
+  { name:"Stereotype Threat (Steele & Aronson, 1995)", cite:"Foundational stereotype-threat study", color:1,
+    iv:"Framing of the test (described as 'diagnostic of intellectual ability' vs. 'nondiagnostic').",
+    dv:"Number of items correctly solved on a GRE-style verbal test.",
+    method:"Black and White Stanford undergraduates took a difficult verbal test. Same test, different framing.",
+    findings:"When the test was framed as <b>nondiagnostic</b>, Black and White students performed equally. When framed as <b>diagnostic of ability</b>, <b>Black students performed significantly worse</b>. The threat of confirming a negative stereotype caused the impairment." },
+
+  { name:"Halloween Deindividuation (Diener et al., 1976)", cite:"Field experiment", color:4,
+    iv:"Anonymity (asked name/address vs. not) × group context (alone vs. in group).",
+    dv:"Whether children took more than the allowed one piece of candy (and/or stole coins).",
+    method:"Naturalistic field study with 763 trick-or-treaters. Houses had a bowl of candy and coins with the instruction 'take only one.' The host either asked the child's name and address (individuated) or didn't (anonymous), then left.",
+    findings:"Stealing was highest in the <b>group + anonymous</b> condition – the classic deindividuation cell. Group alone, or anonymity alone, produced much less stealing. Supports Zimbardo's deindividuation model." },
+
+  { name:"Cohen et al. (1996) Culture-of-Honor Insult Study", cite:"Insult sensitivity", color:1,
+    iv:"Region (Northern vs. Southern White U.S. males); whether the participant was insulted (bumped + called 'asshole') vs. not.",
+    dv:"Facial expression of anger; cortisol; testosterone; subsequent handshake firmness; behavior in 'chicken' hallway encounter with an oncoming confederate.",
+    method:"University of Michigan participants were bumped in a narrow hallway by a confederate who muttered an insult, then walked a route designed to elicit a 'chicken' encounter with another large confederate.",
+    findings:"Insulted Southerners showed <b>more anger, higher cortisol &amp; testosterone, firmer handshakes</b>, and refused to yield. Insulted Northerners shrugged it off. Strong support for the Culture of Honor account – insults activate honor-defense in honor cultures." },
+
+  { name:"Brescoll &amp; Uhlmann (2008) 'Can an Angry Woman Get Ahead?'", cite:"Psychological Science", color:2,
+    iv:"Target gender (male vs. female); emotion expressed (anger vs. sadness vs. no emotion); in Study 3: presence/absence of external attribution.",
+    dv:"Status conferral; salary allocated to target; perceived competence; attributions (internal vs. external) for the emotion.",
+    method:"3 studies. Participants (adults recruited via park flyers) read vignettes about professionals in conflict situations and rated them on multiple measures.",
+    findings:"Angry men gained status &amp; salary; <b>angry women lost both</b>, even when the woman was a CEO. Women's anger was attributed to internal traits ('she's an angry person'). When the angry woman <b>provided an external attribution</b>, status loss disappeared." },
+
+  { name:"Jerusalem-to-Jericho (Darley &amp; Batson, 1973)", cite:"Situational helping", color:3,
+    iv:"Time pressure (early / on-time / late); content of upcoming talk (Good Samaritan vs. jobs).",
+    dv:"Whether participant stopped to help a slumped, groaning confederate on the path.",
+    method:"Princeton seminary students prepared a talk, then were sent across campus to deliver it under one of three time-pressure conditions. A confederate slumped in a doorway groaning along the path.",
+    findings:"<b>10% of 'in a hurry'</b> helped vs. 45% on-time, 63% early. The <b>topic of the talk had no effect</b>. Some 'late' students literally stepped over the victim. Demonstrates the power of the situation over disposition (even religious calling)." },
+
+  { name:"Batson Anonymous Helping (Batson et al., Fultz et al., 1986)", cite:"Empathy-altruism evidence", color:3,
+    iv:"Empathy (low: 'be objective' vs. high: 'imagine how she feels'); social evaluation (low: anonymous vs. high: experimenter &amp; Janet will see).",
+    dv:"Number of hours the participant volunteered to spend with 'Janet Arnold.'",
+    method:"Female participants read two confessional notes from 'Janet' (a confederate) who was struggling and asking for friendship. Then they decided how much time to commit, either knowing Janet would see, or completely anonymously.",
+    findings:"High-empathy participants helped <b>even when fully anonymous</b>. This violates hidden-egoism predictions (reputation/social-reward couldn't explain it). Supports Batson's <b>empathy-altruism hypothesis</b> – genuine other-oriented motivation." },
+
+  { name:"Cohen (1996) Viral Challenge Study", cite:"Psychological stress &amp; immunity", color:4,
+    iv:"Pre-existing stress (measured: life events, perceived stress); virus vs. placebo nasal spray.",
+    dv:"Whether participant developed clinically verified cold symptoms during 7-day quarantine.",
+    method:"420 healthy adults completed stress measures, were inoculated nasally with cold virus or placebo, then quarantined for 7 days while researchers tracked symptoms (mucus weights, etc.).",
+    findings:"<b>None</b> of the placebo participants got sick. Among virus-exposed, those with <b>high stress had substantially higher rates of clinical colds</b>. Causal evidence that psychological stress suppresses immune function." },
+
+  { name:"Dweck Mindset Intervention (Blackwell, Trzesniewski, Dweck, 2007)", cite:"Educational application", color:2,
+    iv:"Educational intervention: incremental-theory training ('the brain is like a muscle') vs. control.",
+    dv:"Math grades over the school year.",
+    method:"Low-achieving 7th-grade students (predominantly Black &amp; Hispanic) received either an 8-session incremental-theory workshop or a study-skills control. Grades tracked across the year.",
+    findings:"Control students' grades <b>continued to decline</b>. Mindset-intervention students' grades <b>stabilized and improved</b>. Teaching that intelligence is malleable changes effort, persistence, and ultimately performance." },
+
+  { name:"Social Loafing (Ringelmann; Latané, Williams, Harkins, 1979)", cite:"Group productivity", color:4,
+    iv:"Group size (1, 2, 4, 6 people pulling a rope or shouting).",
+    dv:"Per-person effort (force on rope; volume of shouting).",
+    method:"Participants pulled on a rope or shouted as loudly as possible, either alone or in groups of varying size. Individual effort calculated.",
+    findings:"<b>Per-person effort decreased as group size grew.</b> When individuals couldn't be evaluated, they slacked off. Effect reverses when individual contributions are made identifiable." },
+
+  { name:"Steele &amp; Aronson Bay of Pigs / Groupthink (Janis, archival)", cite:"Group decision-making", color:2,
+    iv:"Conditions for groupthink: cohesion, directive leader, isolation, stress, lack of decision procedures.",
+    dv:"Quality of group decision; emergence of consensus despite warning signs.",
+    method:"Janis analyzed historical foreign-policy fiascos (Bay of Pigs, Pearl Harbor, Vietnam escalation) and contrasted with successful decisions (Cuban Missile Crisis under Kennedy after reforms).",
+    findings:"Group decisions characterized by self-censorship, mindguards, illusion of unanimity, and pressure on dissenters led to catastrophic outcomes. Reforms (devil's advocate, withholding leader opinion, breaking into subgroups) improved decisions." },
+
+  { name:"Brown Eyes / Blue Eyes (Jane Elliott, 1968)", cite:"Classroom demonstration", color:2,
+    iv:"Arbitrary assignment of 'superior' status to one eye-color group, then reversed.",
+    dv:"Behavior toward outgroup, academic performance, emotional expression.",
+    method:"3rd-grade teacher told brown-eyed children they were superior to blue-eyed (then reversed next day). 'Superior' group given privileges; 'inferior' group restricted.",
+    findings:"Within hours, 'superior' children became arrogant and discriminatory; 'inferior' children became withdrawn and performed worse academically. Roles reversed produced same pattern. <b>Supports motivational/minimal-group theory</b> – arbitrary categories suffice for bias." },
+
+  { name:"Fein &amp; Spencer (1997) Self-Esteem &amp; Prejudice", cite:"Motivational theory evidence", color:2,
+    iv:"Self-esteem threat (negative vs. positive IQ feedback) before evaluating job candidate.",
+    dv:"Negativity of evaluation of stereotyped (Jewish vs. Italian) candidate; self-esteem after evaluation.",
+    method:"Participants given threatening or non-threatening feedback on an IQ test, then evaluated a job candidate whose ethnicity was manipulated. Self-esteem measured pre and post.",
+    findings:"Threatened participants <b>derogated the stereotyped (Jewish) candidate more</b>, and their <b>self-esteem was restored</b> by doing so. Demonstrates prejudice serves a self-esteem maintenance function." },
+
+  { name:"Bandura Bobo Doll (1961, 1963)", cite:"Social learning theory", color:1,
+    iv:"Exposure to an aggressive vs. non-aggressive model; whether model was rewarded, punished, or no consequence.",
+    dv:"Imitative aggressive behavior toward Bobo doll during free play.",
+    method:"Children watched an adult model interact with a Bobo doll either aggressively (hit, kick, yell) or peacefully, then were placed in a room with the doll.",
+    findings:"Children imitated the aggressive model, especially when the model was rewarded or there were no consequences. Punished models reduced imitation. <b>Foundational evidence for social-learning theory of aggression.</b>" },
+];
+
+const concepts = {
+  "Five Big Themes":[
+    {t:"The Social Animal", d:"Humans are inherently social – we are profoundly shaped by the real, imagined, or implied presence of others."},
+    {t:"Situationism vs. Dispositionism", d:"The 'power of the situation' – situational factors are often stronger than dispositional ones (personality, attitudes) in predicting behavior."},
+    {t:"Construal &amp; Schemas", d:"Our subjective interpretation of a situation matters more than the objective situation itself. Schemas (organized knowledge) guide perception."},
+    {t:"Automatic &amp; Controlled Processes", d:"Two systems of mind: fast, intuitive, unconscious (System 1) vs. slow, analytical, deliberate (System 2). Initial gut reactions can diverge from reflective responses."},
+    {t:"Universals vs. Cultural Variation", d:"Some processes are species-wide (evolutionary psychology); others vary across cultures (cultural psychology). Both perspectives are needed."},
+  ],
+  "Chapter 10 · Stereotypes, Prejudice &amp; Discrimination":[
+    {t:"Stereotype", d:"A cognitive generalization about a group, often applied to individual members (whether accurate or not)."},
+    {t:"Prejudice", d:"A positive or negative <b>attitude</b> – an affective/emotional response – toward members of a group."},
+    {t:"Discrimination", d:"Favorable or unfavorable <b>behavior</b> directed toward a person because of their group membership."},
+    {t:"Cognitive Theory of Bias", d:"Bias arises from normal cognitive processes: categorization, stereotypes as schemas, illusory correlations between distinctive groups and distinctive behaviors."},
+    {t:"Economic / Realistic Group Conflict Theory", d:"Bias arises from real or perceived competition over scarce resources (jobs, status, land). Supported by Robbers Cave."},
+    {t:"Motivational Theory", d:"Bias arises from the desire to feel good about one's group (Social Identity Theory). Supported by minimal group paradigm."},
+    {t:"IAT (Implicit Association Test)", d:"Measures speed of categorization to reveal automatic associations between concept and evaluation. <b>Critique:</b> low test-retest reliability, weak individual-level behavior prediction."},
+    {t:"Robbers Cave", d:"Sherif's summer-camp study. Competition produced hostility; superordinate goals (not contact) reduced it. Supports economic theory."},
+    {t:"Minimal Group Paradigm", d:"Tajfel: arbitrary group assignment produces ingroup favoritism even with no contact, history, or competition. Supports motivational theory."},
+    {t:"Social Identity Theory", d:"Self-esteem comes partly from group memberships → motivated ingroup favoritism &amp; outgroup derogation."},
+    {t:"Brown Eyes / Blue Eyes (Jane Elliott)", d:"Classroom demonstration: arbitrary eye-color divide rapidly produced ingroup superiority and outgroup discrimination among 3rd graders. Supports motivational (minimal-group) account."},
+    {t:"Construal &amp; Biased Assessment", d:"Stereotypes shape what we attend to and how we interpret ambiguous behavior – we 'see' stereotype-confirming acts more readily."},
+    {t:"Immunity to Disconfirmation", d:"Contradictory evidence dismissed as 'exception that proves the rule'; counter-stereotypic group members subtyped away."},
+    {t:"Modern Racism / Sexism", d:"Subtle, deniable forms of bias replacing overt expressions. Often surfaces in ambiguous situations where it can be rationalized."},
+    {t:"Automaticity of Stereotypes", d:"Stereotypes activate quickly and unconsciously, without intent. Hard to suppress through willpower alone."},
+    {t:"Self-fulfilling Prophecy", d:"Expectations cause behavior that confirms those expectations – e.g., expecting hostility, behaving warily, eliciting hostility."},
+    {t:"Brown Eyes / Blue Eyes (Jane Elliott)", d:"3rd-grade classroom demonstration. Arbitrary eye-color split + 'superior/inferior' framing → rapid in-group arrogance and out-group withdrawal/lower performance. <b>Supports motivational (minimal-group) theory.</b>"},
+    {t:"Derogating Outgroup Boosts Self-Esteem", d:"Fein &amp; Spencer (1997): self-esteem threat → more negative evaluation of stereotyped candidate → restored self-esteem. Prejudice serves self-esteem maintenance."},
+    {t:"Intervention: Intergroup Contact", d:"Allport's Contact Hypothesis: equal status + common goals + cooperation + authority support → reduced prejudice. Meta-analyses (Pettigrew &amp; Tropp) across 500+ studies confirm."},
+    {t:"Attitudes vs. Behavior Change", d:"Most evidence favors changing <b>behavior/structures first</b> (laws, integration) – attitudes follow via dissonance reduction and habituation. Attitudes are harder to change directly."},
+    {t:"Positive Stereotypes Harm", d:"(1) Constrain individuals (e.g., 'Asians good at math' pressures all Asians, erases variation). (2) Imply complementary negatives ('good at math' implies 'bad at communication')."},
+  ],
+  "Chapter 11 · Living in a Prejudiced World":[
+    {t:"Stereotype Threat", d:"The fear of confirming a negative stereotype about one's group, which produces anxiety that impairs performance. Steele &amp; Aronson (1995)."},
+    {t:"Remedies for Stereotype Threat", d:"Reframe task as nondiagnostic; self-affirmation; expose to ingroup role models; teach the construct itself; emphasize multiple identities."},
+    {t:"Looking Deathworthy (Eberhardt et al., 2006)", d:"Stereotypically Black-featured defendants 2× more likely to receive death penalty when victim was White. Intragroup bias matters, not just intergroup."},
+    {t:"Correll et al. (2002) Shooter Task", d:"Participants faster to shoot armed Black targets, more likely to mistakenly shoot unarmed Black targets. Demonstrates automatic stereotype activation."},
+    {t:"Color-blind Approach", d:"Diversity ideology emphasizing treating everyone as a unique individual, downplaying group differences. Can <b>increase</b> bias by hiding discrimination."},
+    {t:"Multicultural Approach", d:"Diversity ideology that acknowledges and appreciates cultural differences. Generally more effective at reducing bias, but can essentialize race or feel exclusionary."},
+  ],
+  "Chapter 12 · Groups":[
+    {t:"Group", d:"Two+ people who interact, are interdependent, and share a common identity."},
+    {t:"Social Facilitation", d:"Mere presence of others increases arousal → strengthens dominant response. Helps on easy tasks, hurts on hard ones. Triplett (1898); Zajonc."},
+    {t:"Mere Presence vs. Evaluation Apprehension", d:"Zajonc: mere presence is enough to arouse. Cottrell: evaluation apprehension (worry about being judged) intensifies the effect."},
+    {t:"Social Loafing", d:"Reduced individual effort on a group task when contributions can't be identified (Ringelmann; Latané)."},
+    {t:"Preventing Loafing", d:"Make contributions identifiable; emphasize task importance; small group size; cohesive groups; meaningful work."},
+    {t:"Groupthink", d:"Cohesive group's drive for consensus overrides realistic appraisal of alternatives. Janis – Bay of Pigs, Challenger. Causes: cohesion, directive leader, isolation, stress."},
+    {t:"Preventing Groupthink", d:"Devil's advocate; leader withholds opinion; outside experts; anonymous voting; subgroups; second-chance meetings."},
+    {t:"Group Polarization", d:"Group discussion makes initial leanings <b>more extreme</b>. Explained by (1) persuasive arguments and (2) social comparison."},
+    {t:"Deindividuation (Zimbardo)", d:"In groups, anonymity + diffusion of responsibility + arousal → reduced self-awareness → impulsive, antinormative behavior. Stanford Prison; Halloween; mob violence."},
+    {t:"Self-Awareness Theory", d:"Focusing attention on self → individuation → behavior aligned with personal moral standards. Mirrors, cameras, name-asking all increase self-awareness."},
+    {t:"Spotlight Effect", d:"People overestimate how much others notice and remember them – the opposite of deindividuation."},
+  ],
+  "Chapter 13 · Aggression":[
+    {t:"Aggression", d:"Behavior intended to harm another being who is motivated to avoid that harm."},
+    {t:"Violence", d:"Aggression intended to cause extreme physical harm (injury or death)."},
+    {t:"Instrumental Aggression", d:"Aggression as a means to a non-harm end (robbery, paid assault). Planned, goal-directed, often 'cold.'"},
+    {t:"Hostile / Emotional Aggression", d:"Anger-driven aggression where harm itself is the goal. Hot, impulsive."},
+    {t:"Microaggression", d:"Subtle, often unintentional verbal/behavioral indignities communicating hostility to marginalized groups (Sue, 2007)."},
+    {t:"Microassault", d:"Explicit, often conscious derogations (slurs, intentional avoidance) – the closest microaggression to overt bias."},
+    {t:"Microinsult", d:"Subtle, often unconscious rude or demeaning comments ('You're so articulate')."},
+    {t:"Microinvalidation", d:"Communications negating marginalized people's lived experiences ('I don't see race'; 'America is a melting pot')."},
+    {t:"Instinct Theory of Aggression", d:"Freud / Lorenz: aggression is innate, builds up like hydraulic pressure, must be discharged. Largely <b>not</b> supported – catharsis hypothesis fails."},
+    {t:"Frustration-Aggression Hypothesis", d:"Dollard et al. (1939): frustration → aggression. Berkowitz revised: frustration → negative affect → aggression possible, especially with aggression cues."},
+    {t:"Evolutionary Theory of Aggression", d:"Aggression evolved as adaptive for resource competition, mating, and status (esp. in males). Explains gender differences."},
+    {t:"Social Learning Theory", d:"Bandura: aggression is learned by observation &amp; reinforcement. Bobo doll studies – children imitate aggressive models."},
+    {t:"Gender &amp; Aggression", d:"Males higher on physical/direct aggression; females equal or higher on indirect/relational aggression (gossip, exclusion). Differences likely both evolved and socialized."},
+    {t:"Culture of Honor", d:"Culture in which reputation is paramount; insults trigger violent honor defense. U.S. South vs. North difference traceable to herding-economy history."},
+    {t:"Cohen et al. (1996) Insult Study", d:"Insulted Southerners showed higher cortisol/testosterone, anger, dominance behavior; Northerners didn't. Strong support for Culture of Honor."},
+    {t:"Brescoll &amp; Uhlmann (2008)", d:"Angry men gain status, angry women lose status (lower pay, lower competence ratings) – even when CEO. Anger attributed to internal disposition for women. External attribution eliminates the bias."},
+    {t:"What Leads to Aggression (3 drivers)", d:"<b>(1) Media violence</b> – meta-analyses confirm causal effect. <b>(2) Social rejection / ostracism</b> – Cyberball studies. <b>(3) Income inequality</b> – status threat drives violence even controlling for absolute poverty."},
+    {t:"Biological Factors in Aggression", d:"Heritability (twin studies), testosterone, amygdala hyperactivity, reduced prefrontal control, low serotonin (impulsive aggression). Biology × situation interaction."},
+    {t:"Instinct Theory", d:"Freud/Lorenz: aggression is innate, builds up, must be discharged. <b>Catharsis hypothesis fails</b> – venting INCREASES later aggression. Cross-cultural variation also contradicts pure-instinct view."},
+    {t:"Evolutionary Account", d:"Aggression evolved for resource/mate/status competition. <b>For:</b> universal gender differences, young-male peak. <b>Against:</b> huge cultural variation, peaceful societies exist, historical declines (Pinker)."},
+    {t:"Social-Learning Theory (Bandura)", d:"Aggression learned by observing and imitating models, reinforced when it works. <b>For:</b> Bobo doll studies, media effects. <b>Against:</b> infant aggression precedes modeling; effects modest."},
+    {t:"Gender Differences in Aggression", d:"Males higher on <b>physical/direct</b> aggression (cross-cultural). Females equal or higher on <b>indirect/relational</b> (gossip, exclusion). Both evolutionary (intrasexual competition, testosterone) and socialization (boys rewarded, girls redirected) explanations."},
+    {t:"Cultural Differences in Aggression", d:"Huge variation. <b>Low-aggression:</b> Japan, Semai, Inuit (harmony, shame, conflict avoidance). <b>High-aggression:</b> Yanomami (encourage aggression in boys, raid neighbors). Honor cultures (US South) higher on insult-driven violence."},
+  ],
+  "Chapter 14 · Morality, Altruism &amp; Cooperation":[
+    {t:"Altruism", d:"Prosocial behavior that benefits another at some cost to oneself, motivated by concern for the other."},
+    {t:"Why People Help / Don't Help", d:"<b>Help when:</b> high empathy, similar/in-group victim, alone or singled out, low cost, rural setting, time available, religion salient. <b>Don't help when:</b> bystanders present, situation ambiguous, in a hurry, high cost, dissimilar/blameworthy victim."},
+    {t:"Empathic Concern", d:"Other-oriented feelings of sympathy/compassion – motivates altruistic helping."},
+    {t:"Empathic Distress", d:"Self-oriented aversive feelings when seeing someone suffer – motivates helping to reduce own distress (more egoistic)."},
+    {t:"Jerusalem-to-Jericho (Darley &amp; Batson, 1973)", d:"Time pressure was the dominant predictor of whether seminary students helped. Situation &gt; disposition."},
+    {t:"Bystander Effect", d:"The more bystanders present, the less likely any one of them is to help (Latané &amp; Darley)."},
+    {t:"Diffusion of Responsibility", d:"With others present, each person feels less personally responsible to act."},
+    {t:"Pluralistic Ignorance", d:"Each bystander looks to others for cues, sees others not reacting, infers no emergency – when in fact everyone is doing the same."},
+    {t:"Minimizing Bystander Effect", d:"(1) Single out a specific person and ask them directly. (2) Educate people about the bystander effect itself."},
+    {t:"Kin Selection", d:"Evolutionary mechanism: help close relatives to propagate shared genes (inclusive fitness). Stronger for closer kin and life-or-death situations."},
+    {t:"Reciprocal Altruism", d:"Trivers: help non-kin in expectation of future return. Requires repeated interactions, memory, and cheater detection. Vampire bats sharing blood."},
+    {t:"Prisoner's Dilemma", d:"Two-player game where defection dominates in one shot but cooperation pays in repeated play. Tit-for-tat (cooperate first, then mirror) is the most successful long-run strategy."},
+    {t:"Hidden Egoism", d:"All helping is ultimately self-serving (reduces own distress, builds reputation, etc.)."},
+    {t:"True Altruism (Empathy-Altruism Hypothesis)", d:"Batson: empathic concern produces genuinely other-oriented motivation. Supported by anonymous-helping studies."},
+    {t:"Batson et al. (Fultz et al., 1986)", d:"High-empathy participants helped 'Janet' even when fully anonymous – inconsistent with hidden-egoism."},
+  ],
+  "Application · Health (Module 1)":[
+    {t:"Stress", d:"A response to a threat or challenge that exceeds one's resources. Activates fight-flight."},
+    {t:"Fight-Flight Response", d:"Sympathetic-adrenal activation – increased HR, BP, glucose. Adaptive for acute physical threats; <b>maladaptive when chronic</b>, leading to immune suppression, cardiovascular damage."},
+    {t:"Is Stress Adaptive?", d:"<b>Yes for acute threats</b> – mobilizes energy for fight-flight. <b>Maladaptive when chronic</b> – modern stressors (deadlines, finances) persist, keeping cortisol elevated → immune suppression, CV damage, depression. We have it because evolution didn't anticipate chronic modern stressors."},
+    {t:"Cohen (1996) Viral Challenge", d:"420 participants given cold virus or placebo, quarantined 7 days. High-stress participants got colds at much higher rates. Causal evidence stress suppresses immunity."},
+    {t:"Problem-focused Coping", d:"Directly trying to change the stressor. Adaptive when stressor is controllable."},
+    {t:"Emotion-focused Coping", d:"Managing one's emotional response (reappraisal, exercise, social support). Adaptive for uncontrollable stressors. Maladaptive forms: denial, suppression, substance use."},
+    {t:"Social Support", d:"Perceived or actual help from one's network. Reduces stress reactivity, predicts longevity (effect comparable to quitting smoking)."},
+    {t:"SES &amp; Health", d:"Lower SES → worse health via (1) <b>material/structural</b> pathway (access to care, environment) and (2) <b>psychosocial</b> pathway (chronic stress, low control)."},
+    {t:"Sense of Control", d:"Belief one can influence outcomes. Buffers stress, encourages active coping, predicts better health."},
+    {t:"Optimism", d:"Expectation of positive future outcomes. Predicts better physical and mental health via stress, coping, and behavioral pathways."},
+  ],
+  "Application · Education (Module 2)":[
+    {t:"Entity (Fixed) Theory of Intelligence", d:"Dweck: intelligence is a stable, innate trait. After failure → attribute to lack of ability → give up, avoid challenge, lower grades."},
+    {t:"Incremental (Growth) Theory of Intelligence", d:"Dweck: intelligence is malleable, grows with effort. After failure → attribute to lack of effort/strategy → work harder, seek challenges."},
+    {t:"Mindset Intervention (Blackwell et al., 2007)", d:"Teaching 7th-graders the brain is 'like a muscle' that grows with use → stabilized grades vs. control decline. Especially effective for minority students."},
+    {t:"Entertainment Education", d:"Pro-social/educational content embedded in entertainment (TV dramas, telenovelas). Works via identification and modeling. Ex: Mexican telenovelas → big adult-literacy enrollment surges. Also used for HIV prevention, family planning."},
+    {t:"Social Fears &amp; Achievement", d:"Belonging uncertainty + stereotype threat consume cognitive resources, impair performance. Walton &amp; Cohen's brief belonging interventions produce <b>long-term GPA gains</b> for minority students – proving the link is causal."},
+    {t:"Social Fears &amp; Achievement", d:"Belonging uncertainty and stereotype threat undermine performance. Brief interventions normalizing belonging concerns produce long-term GPA gains for minorities."},
+    {t:"Entertainment Education", d:"Embedding pro-social/educational content in entertainment media (e.g., telenovelas about adult literacy) – measurable behavior change."},
+  ],
+  "Application · Law (Module 3)":[
+    {t:"Eyewitness Testimony", d:"Memory is reconstructive and malleable. <b>Estimator vars:</b> brief exposure, poor lighting, weapon focus, stress, cross-race ID. <b>System vars:</b> biased lineups, leading questions, suggestive feedback, confidence inflation. Loftus: misinformation implants false memories."},
+    {t:"False Confession", d:"Confessing to a crime you didn't commit. <b>Causes:</b> coercive interrogation, sleep deprivation, false evidence claims, juveniles/low-IQ/mentally ill suspects. <b>3 types (Kassin):</b> voluntary, coerced-compliant (escape situation), coerced-internalized (come to believe it)."},
+    {t:"Jury Selection (Voir Dire)", d:"Attorneys question potential jurors and use peremptory + for-cause challenges to remove biased ones. Also a chance to influence remaining jurors via question framing."},
+    {t:"Jury Deliberation", d:"Group discussion to reach verdict. Subject to groupthink, group polarization, conformity to vocal majority/minority. Stronger initial-vote majority usually prevails."},
+    {t:"Jury Decision Rule", d:"<b>Unanimous</b> → more thorough deliberation, fewer convictions, more hung juries. <b>Majority</b> → faster, more convictions, more error."},
+    {t:"Damage Award", d:"Money awarded to plaintiff in civil cases. Heavily influenced by <b>anchoring</b> on plaintiff's requested amount, narrative compelling-ness, and victim sympathy."},
+    {t:"Just Deserts", d:"Retributive motive: punishment should match the moral wrong of the past act. Laypeople rely heavily on this intuition."},
+    {t:"Deterrence", d:"Utilitarian motive: punishment should prevent future crime. Less central to lay punishment judgments than just deserts."},
+    {t:"Procedural Justice", d:"Perceived fairness of the <b>process</b> – not just the outcome. Predicts acceptance of unfavorable outcomes."},
+    {t:"Factors Shaping Procedural Justice", d:"(1) <b>Voice</b> – were you heard? (2) <b>Neutrality</b> – was the decision-maker unbiased? (3) <b>Respect</b> – were you treated with dignity? (4) <b>Trustworthiness</b> – does authority care about you?"},
+  ],
+};
+
+/* =================================================
+   FLASHCARDS
+================================================= */
+const fcEl = document.getElementById('flashcard');
+const fcQ = document.getElementById('fcQ');
+const fcA = document.getElementById('fcA');
+const fcTag = document.getElementById('fcTag');
+const fcCounter = document.getElementById('fcCounter');
+const prevBtn = document.getElementById('prevCard');
+const nextBtn = document.getElementById('nextCard');
+const fcFilters = document.getElementById('fcFilters');
+const fcProgress = document.getElementById('fcProgress');
+
+let fcCat = 'all';
+let fcIdx = 0;
+
+function fcFiltered() {
+  return fcCat === 'all' ? flashcards : flashcards.filter(c => c.cat === fcCat);
+}
+const catLabel = {
+  themes:"5 Big Themes", ch10:"Chapter 10 · Bias", ch11:"Chapter 11 · Prejudiced World",
+  ch12:"Chapter 12 · Groups", ch13:"Chapter 13 · Aggression", ch14:"Chapter 14 · Altruism",
+  app:"Application Modules", all:"All Cards"
+};
+function renderCard() {
+  const arr = fcFiltered();
+  if (arr.length === 0) return;
+  fcIdx = (fcIdx + arr.length) % arr.length;
+  const c = arr[fcIdx];
+  fcEl.classList.remove('flipped');
+  setTimeout(() => {
+    fcTag.textContent = catLabel[c.cat] || c.cat;
+    fcQ.textContent = c.q;
+    fcA.innerHTML = c.a;
+  }, 80);
+  fcCounter.textContent = `${fcIdx + 1} / ${arr.length}`;
+  fcProgress.textContent = `${arr.length} card${arr.length>1?'s':''} in this set`;
+}
+fcEl.addEventListener('click', () => fcEl.classList.toggle('flipped'));
+prevBtn.addEventListener('click', () => { fcIdx--; renderCard(); });
+nextBtn.addEventListener('click', () => { fcIdx++; renderCard(); });
+fcFilters.addEventListener('click', e => {
+  if (!e.target.classList.contains('chip')) return;
+  fcFilters.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  fcCat = e.target.dataset.cat;
+  fcIdx = 0;
+  renderCard();
+});
+document.addEventListener('keydown', e => {
+  if (document.getElementById('flashcards').classList.contains('active')) {
+    if (e.key === 'ArrowRight') { fcIdx++; renderCard(); }
+    if (e.key === 'ArrowLeft') { fcIdx--; renderCard(); }
+    if (e.key === ' ') { e.preventDefault(); fcEl.classList.toggle('flipped'); }
+  }
+});
+renderCard();
+
+/* =================================================
+   QUIZ
+================================================= */
+const quizList = document.getElementById('quizList');
+const scoreNow = document.getElementById('scoreNow');
+const scoreTotal = document.getElementById('scoreTotal');
+const scoreMaxEl = document.getElementById('scoreMax');
+const finalScoreBox = document.getElementById('finalScore');
+const finalNum = document.getElementById('finalNum');
+const finalMsg = document.getElementById('finalMsg');
+scoreMaxEl.textContent = quizQuestions.length;
+document.getElementById('scoreMax').textContent = quizQuestions.length;
+let answered = 0, correctCount = 0;
+
+function renderQuiz() {
+  quizList.innerHTML = '';
+  answered = 0; correctCount = 0;
+  scoreNow.textContent = '0';
+  scoreTotal.textContent = '0';
+  finalScoreBox.classList.remove('show');
+  quizQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `
+      <div class="qnum">QUESTION ${String(i+1).padStart(2,'0')} / ${quizQuestions.length}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="qopts">
+        ${q.o.map((opt,j) => `
+          <button class="qopt" data-q="${i}" data-i="${j}">
+            <span class="qopt-letter">${String.fromCharCode(65+j)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="exp-${i}"><b>Explanation:</b> ${q.exp}</div>
+    `;
+    quizList.appendChild(div);
+  });
+  quizList.querySelectorAll('.qopt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q;
+      const oi = +btn.dataset.i;
+      const card = btn.closest('.quiz-q');
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      const opts = card.querySelectorAll('.qopt');
+      opts.forEach(o => { o.classList.add('disabled'); });
+      const correct = quizQuestions[qi].correct;
+      opts[correct].classList.add('correct');
+      if (oi !== correct) btn.classList.add('incorrect');
+      document.getElementById(`exp-${qi}`).classList.add('show');
+      answered++;
+      if (oi === correct) correctCount++;
+      scoreNow.textContent = correctCount;
+      scoreTotal.textContent = answered;
+      if (answered === quizQuestions.length) {
+        const pct = Math.round(100 * correctCount / quizQuestions.length);
+        finalNum.textContent = pct + '%';
+        let msg = '';
+        if (pct >= 90) msg = "Outstanding — you're ready.";
+        else if (pct >= 75) msg = "Strong. Review missed items and you're set.";
+        else if (pct >= 60) msg = "Solid base. Focus on weak topics in the Concepts tab.";
+        else msg = "Plenty of room to grow — re-read the chapter summaries and try again.";
+        finalMsg.textContent = `You got ${correctCount} of ${quizQuestions.length} correct. ${msg}`;
+        finalScoreBox.classList.add('show');
+        finalScoreBox.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+  });
+}
+document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
+renderQuiz();
+
+/* =================================================
+   EXPERIMENTS
+================================================= */
+const expGrid = document.getElementById('expGrid');
+expGrid.innerHTML = experiments.map(e => `
+  <div class="exp-card" data-color="${e.color}">
+    <div class="exp-name">${e.name}</div>
+    <div class="exp-cite">${e.cite}</div>
+    <div class="exp-section">
+      <div class="exp-label">Independent Variable</div>
+      <div class="exp-body">${e.iv}</div>
+    </div>
+    <div class="exp-section">
+      <div class="exp-label">Dependent Variable</div>
+      <div class="exp-body">${e.dv}</div>
+    </div>
+    <div class="exp-section">
+      <div class="exp-label">Method</div>
+      <div class="exp-body">${e.method}</div>
+    </div>
+    <div class="exp-section">
+      <div class="exp-label">Findings &amp; Significance</div>
+      <div class="exp-body">${e.findings}</div>
+    </div>
+  </div>
+`).join('');
+
+/* =================================================
+   CONCEPTS
+================================================= */
+const conceptOut = document.getElementById('conceptOutput');
+const conceptSearch = document.getElementById('conceptSearch');
+
+function renderConcepts(filter = '') {
+  const f = filter.toLowerCase().trim();
+  let html = '';
+  let totalShown = 0;
+  for (const [section, items] of Object.entries(concepts)) {
+    const matched = items.filter(it =>
+      !f || it.t.toLowerCase().includes(f) || it.d.toLowerCase().includes(f)
+    );
+    if (matched.length === 0) continue;
+    totalShown += matched.length;
+    const ch = section.match(/Chapter (\d+)|Application/);
+    const tag = ch ? (ch[0]).toUpperCase() : '';
+    html += `<div class="concept-section">
+      <h3 class="concept-section-title"><span class="ch">${tag || '§'}</span> ${section}</h3>
+      <div class="concept-list">
+        ${matched.map(it => `
+          <div class="concept-item">
+            <div class="concept-term">${it.t}</div>
+            <div class="concept-def">${it.d}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }
+  if (totalShown === 0) html = '<div class="no-results">No matching concepts. Try a different search term.</div>';
+  conceptOut.innerHTML = html;
+}
+conceptSearch.addEventListener('input', e => renderConcepts(e.target.value));
+renderConcepts();
+
+/* =================================================
+   TABS
+================================================= */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* =================================================
+   THEME TOGGLE
+================================================= */
+const themeBtn = document.getElementById('themeToggle');
+const saved = localStorage.getItem('p160-theme');
+if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  if (cur === 'light') {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('p160-theme', 'dark');
+    themeBtn.textContent = '◐';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('p160-theme', 'light');
+    themeBtn.textContent = '◑';
+  }
+});
+</script>
+
+</body>
+</html>
